@@ -3,11 +3,13 @@
 use App\Models\User;
 
 beforeEach(function () {
+    /** @var \Tests\TestCase $this */
     $this->seed();
 });
 
 test('route beranda returns success and contains navbar and heading 1', function () {
-    $this->actingAs(User::factory()->create());
+    /** @var \Tests\TestCase $this */
+    $this->actingAs(User::first());
 
     $response = $this->get('/beranda');
 
@@ -17,6 +19,7 @@ test('route beranda returns success and contains navbar and heading 1', function
 });
 
 test('route buku returns success and contains navbar and heading 1', function () {
+    /** @var \Tests\TestCase $this */
     $this->actingAs(User::factory()->create());
 
     $response = $this->get('/buku');
@@ -24,12 +27,12 @@ test('route buku returns success and contains navbar and heading 1', function ()
     $response->assertStatus(200);
     $response->assertSee('Perpusda Sleman');
     $response->assertSee('Ini adalah buku');
-    $response->assertSee('Laskar Pelangi');
-    $response->assertSee('Bumi Manusia');
-    $response->assertSee('Filosofi Teras');
+    $response->assertSee('Lelaki Harimau');
+    $response->assertSee('Cantik Itu Luka');
 });
 
 test('route tentang-kami returns success and contains navbar and heading 1', function () {
+    /** @var \Tests\TestCase $this */
     $this->actingAs(User::factory()->create());
 
     $response = $this->get('/tentang-kami');

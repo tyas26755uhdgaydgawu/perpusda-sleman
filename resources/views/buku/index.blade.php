@@ -76,7 +76,7 @@
             </div>
 
             <p class="mb-5 text-sm text-slate-600">
-                @if ($bukuList->total() > 0)
+                @if ($bukuList->count() > 0)
                     Menampilkan {{ $bukuList->firstItem() }}–{{ $bukuList->lastItem() }} dari {{ $bukuList->total() }} buku
                 @else
                     Menampilkan 0 buku
@@ -97,7 +97,10 @@
                 @endif
             @else
                 <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-                    @if ($filterAktif)
+                    @if ($bukuList->total() > 0)
+                        <h2 class="text-lg font-semibold text-slate-900">Halaman ini tidak berisi buku</h2>
+                        <a href="{{ $bukuList->url(1) }}" class="mt-5 inline-block text-sm font-semibold text-sky-700">Kembali ke halaman 1</a>
+                    @elseif ($filterAktif)
                         <h2 class="text-lg font-semibold text-slate-900">Tidak ada buku yang cocok</h2>
                         <p class="mt-2 text-sm text-slate-600">Coba ubah kata kunci atau longgarkan filter yang sedang dipakai.</p>
                         <a href="{{ route('buku') }}"

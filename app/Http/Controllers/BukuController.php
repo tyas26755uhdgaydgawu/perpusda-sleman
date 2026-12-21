@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Buku;
 use App\Models\Genre;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
@@ -29,6 +28,7 @@ class BukuController extends Controller
             'harga_min' => ['nullable', 'integer', 'min:0'],
             'harga_max' => ['nullable', 'integer', 'min:0'],
         ], [
+            'q.string' => 'Kata kunci harus berupa teks.',
             'q.max' => 'Kata kunci maksimal 100 karakter.',
             'genre_id.integer' => 'Genre yang dipilih tidak valid.',
             'genre_id.exists' => 'Genre yang dipilih tidak ditemukan.',
@@ -87,11 +87,11 @@ class BukuController extends Controller
             ->paginate(9)
             ->appends($valid);
 
-               /** @var \Illuminate\View\View $tampilan */
+        /** @var \Illuminate\View\View $tampilan */
         $tampilan = view('buku.index', [
             'bukuList' => $bukuList,
             'genres' => Genre::orderBy('name')->get(),
-            'filters' => $filters,
+            'filters' => array_map(fn ($nilai) => is_scalar($nilai) ? $nilai : null, $filters),
             'filterAktif' => count($valid) > 0,
         ]);
 
@@ -183,11 +183,6 @@ class BukuController extends Controller
         }
 
         return redirect()->route('buku');
-    }
-
-    public function buku(Request $request): View
-    {
-        return $this->index($request);
     }
 
     public function destroy(Buku $buku)
