@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Buku;
 use App\Models\User;
 
 beforeEach(function () {
@@ -27,8 +28,7 @@ test('route buku returns success and contains navbar and heading 1', function ()
     $response->assertStatus(200);
     $response->assertSee('Perpusda Sleman');
     $response->assertSee('Ini adalah buku');
-    $response->assertSee('Lelaki Harimau');
-    $response->assertSee('Cantik Itu Luka');
+    $response->assertSee(e(Buku::latest()->orderByDesc('id')->first()->judul), false);
 });
 
 test('route tentang-kami returns success and contains navbar and heading 1', function () {

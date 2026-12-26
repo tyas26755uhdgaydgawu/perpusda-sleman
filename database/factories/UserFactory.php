@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use App\Models\UserProfile;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -41,5 +42,24 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    /**
+     * Akun demo yang sama dengan akun login pada UserSeeder.
+     */
+    public function akunDemo(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'Putri',
+            'email' => 'putri@gmail.com',
+        ]);
+    }
+
+    /**
+     * Sertakan data profil (tabel user_profiles) untuk user ini.
+     */
+    public function denganProfil(): static
+    {
+        return $this->has(UserProfile::factory(), 'userProfile');
     }
 }
